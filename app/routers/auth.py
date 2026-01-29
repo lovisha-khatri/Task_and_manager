@@ -118,3 +118,11 @@ def me(current_user: User = Depends(get_current_user)):
         "email": current_user.email,
         "role": current_user.role
     }
+
+
+#------------------Logout--------------------------------------
+@router.post("/logout")
+def logout(current_user : User = Depends(get_current_user)):
+    return{
+        "message" : "Logout sucessful please delete acccess and refresh tokens on Client Side."
+    }
